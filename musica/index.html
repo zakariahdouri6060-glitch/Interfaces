@@ -8,34 +8,57 @@
 </head>
 <body>
     <div id="container">
-        <div id="header">
-            <button>🖤</button>
-            <img src="assets/first_example.webp" alt="first_example">
-            <button>• • •</button>
+        <div class="top-bar">
+            <span class="back-arrow">&lt;</span>
+            <span class="status-text">PLAYING NOW</span>
+            <span class="spacer"></span>
         </div>
-        <ul style="list-style: none;" id="lista">
+
+        <div id="header">
+            
+            <button class="neu-btn">🖤</button>
+            <img src="assets/first_example.webp" alt="Album Cover">
+            <button class="neu-btn">• • •</button>
+        </div>
+        <ul class="lista">
             <li>
-                <b>Tak Ingin Usai</b><br>
-                keisya levronka
+                <div class="song-info">
+                    <b>Tak Ingin Usai</b><br>
+                    keisya levronka 
+                </div>
+                <button class="neu-btn">——</button>
+            </li>
+            <li class="active">
+                <div class="song-info">
+                    <b>Bisa Tanpamu</b><br>
+                    andmes 
+                </div>
+                <button class="neu-btn">——</button>
             </li>
             <li>
-                <b>Bisa Tanpamu</b><br>
-                andmesh
+                <div class="song-info">
+                    <b>Tutur Batin</b><br>
+                    Yura Yunita 
+                </div>
+                <button class="neu-btn">——</button>
             </li>
             <li>
-                <b>Tutur Batin</b><br>
-                Yura Yunita
+                <div class="song-info">
+                    <b>Pergi Tak Meninggalkan</b><br>
+                    Ekhsan 
+                </div>
+                <button class="neu-btn">——</button>
             </li>
             <li>
-                <b>Pergi Tak Meninggalkan</b><br>
-                Ekhsan
-            </li>
-            <li>
-                <b>Rumah Singgah</b><br>
-                Fabio Asher
+                <div class="song-info">
+                    <b>Rumah Singgah</b><br>
+                    Fabio Asher
+                </div>
+                <button class="neu-btn">——</button>
             </li>
         </ul>
-        <p>created by sitimahmudah</p>
+        <p class="footer-cridet">created by sitimahmudah</p>
     </div>
+    <script src="script/main.js"></script>
 </body>
 </html>
