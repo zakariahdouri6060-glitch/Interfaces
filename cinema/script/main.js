@@ -1,32 +1,44 @@
 console.log("loading... ");
 
+// array donde pongo el titulos lo que va usar el api para buscar peliculas
+const titles = ["batman", "inception", "dune", "spider"];
 
-
-const savedMovei = localStorage.getItem("data");
+// guarda las peliculas para usarla en if o otra cosa
+const savedMovei = localStorage.getItem("movies");
 
 if (savedMovei !== null) {
-    const data = JSON.parse(savedMovei);
-    console.log(data.Title);
-    console.log(data.Poster);
+    const movies = JSON.parse(savedMovei);
 
-    renderMovie(data);
+    // El funcion que da peliculas
+    renderMovie(movies);
 
 } else {
-    fetch("http://www.omdbapi.com/?i=tt3896198&apikey=97abfb26")
-    .then(response => response.json())
-    .then(data => {
-
-        localStorage.setItem("data", JSON.stringify(data));
-        renderMovie(data);
+    let allMovies = [];
+    titles.forEach(titulo => {
+        fetch(`http://www.omdbapi.com/?s=${titulo}&apikey=97abfb26`)
+        .then(response => response.json())
+        .then(data => {
+        allMovies.push(...data.Search);  
+        localStorage.setItem("movies", JSON.stringify(allMovies));
+            
+            renderMovie(data.Search);
+        })
+        .catch(error => console.error("Error:", error))
     })
-    .catch(error => console.error("Error:", error));
+    
 
     
 }
 
-function renderMovie(data) {
+function renderMovie(savedMovei) {
     const moviesPanel = document.querySelectorAll(".moviePanel");
-    const imagen = document.createElement("img");
-    imagen.src = data.Poster;
-    moviesPanel[0].appendChild(imagen);
+    savedMovei.forEach(movie => {
+        if (movie.Poster !== "N/A") {
+            const imagen = document.createElement("img");
+            imagen.src = movie.Poster;
+            moviesPanel[0].appendChild(imagen);
+        }
+    });
+    
+    
 }
