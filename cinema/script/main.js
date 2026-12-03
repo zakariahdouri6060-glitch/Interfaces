@@ -1,44 +1,27 @@
-console.log("loading... ");
+import { renderMovie } from "./funcions.js"
 
-// array donde pongo el titulos lo que va usar el api para buscar peliculas
-const titles = ["batman", "inception", "dune", "spider"];
+const titles = ["batman", "inception", "dune", "spider", "interestelar"];
+const savedMovies = localStorage.getItem("movies");
 
-// guarda las peliculas para usarla en if o otra cosa
-const savedMovei = localStorage.getItem("movies");
-
-if (savedMovei !== null) {
-    const movies = JSON.parse(savedMovei);
-
-    // El funcion que da peliculas
-    renderMovie(movies);
-
+if (savedMovies !== null) {
+    renderMovie(JSON.parse(savedMovies));
 } else {
-    let allMovies = [];
-    titles.forEach(titulo => {
-        fetch(`http://www.omdbapi.com/?s=${titulo}&apikey=97abfb26`)
-        .then(response => response.json())
-        .then(data => {
-        allMovies.push(...data.Search);  
-        localStorage.setItem("movies", JSON.stringify(allMovies));
-            
-            renderMovie(data.Search);
-        })
-        .catch(error => console.error("Error:", error))
-    })
-    
+    // hago todas las peticiones y espero a que terminen todas
+    Promise.all(
+        titles.map(titulo =>
+            fetch(`https://www.omdbapi.com/?s=${titulo}&apikey=97abfb26`)
+                .then(response => response.json())
+                .then(data => data.Search || []) // si no hay resultados, array vacío
+        )
+    )
+    .then(results => {
+        const allMovies = results.flat();
 
-    
-}
-
-function renderMovie(savedMovei) {
-    const moviesPanel = document.querySelectorAll(".moviePanel");
-    savedMovei.forEach(movie => {
-        if (movie.Poster !== "N/A") {
-            const imagen = document.createElement("img");
-            imagen.src = movie.Poster;
-            moviesPanel[0].appendChild(imagen);
+        // solo guardo si llegó algo
+        if (allMovies.length > 0) {
+            localStorage.setItem("movies", JSON.stringify(allMovies));
         }
-    });
-    
-    
+        renderMovie(allMovies);
+    })
+    .catch(error => console.error("Error:", error));
 }
